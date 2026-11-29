@@ -1,0 +1,11 @@
+{
+	"appId": "com.mypocketmoney.tracker",
+	"appName": "My Pocket Money",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": false
+	}
+}
