@@ -39,8 +39,17 @@ jobs:
         env:
           CI: 'true'
         run: |
-          if [ ! -d "android" ]; then
-            npx cap add android
+          if [ ! -f "android/gradlew" ] || [ ! -f "android/settings.gradle" ] || [ ! -f "android/variables.gradle" ] || [ ! -f "android/gradle/wrapper/gradle-wrapper.jar" ] || [ ! -f "android/gradle/wrapper/gradle-wrapper.properties" ]; then
+            if [ -d "android" ]; then
+              rm -rf /tmp/android-existing
+              cp -a android /tmp/android-existing
+              rm -rf android
+              npx cap add android
+              cp -a /tmp/android-existing/. android/
+              rm -rf /tmp/android-existing
+            else
+              npx cap add android
+            fi
           fi
           npx cap sync android
 
@@ -67,6 +76,7 @@ jobs:
       - name: Build Debug APK
         working-directory: android
         run: |
+          sed -i 's/\r$//' gradlew || true
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
 
