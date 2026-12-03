@@ -40,6 +40,70 @@
   animation: fadeSlideIn 0.16s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@keyframes tapRippleExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0.92;
+  }
+  38% {
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+.tap-ripple-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  user-select: none;
+}
+
+.tap-ripple-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  pointer-events: none;
+  transition: opacity 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tap-ripple-tint.is-fading {
+  opacity: 0;
+}
+
+.tap-ripple-wave {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: tapRippleExpand 400ms cubic-bezier(0.2, 0.7, 0.25, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.tap-feedback-scale {
+  transition-property: transform, color, background-color, border-color, box-shadow, opacity !important;
+  transition-duration: 105ms !important;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1) !important;
+  transform: scale(var(--tap-scale, 0.965));
+}
+
+.tap-feedback-release {
+  transition-property: transform, color, background-color, border-color, box-shadow, opacity !important;
+  transition-duration: 185ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transform: scale(1);
+}
+
+.tap-svg-pressed {
+  opacity: 0.68 !important;
+  transition: opacity 110ms ease-out !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
